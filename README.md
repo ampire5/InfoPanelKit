@@ -21,6 +21,20 @@ Two libraries:
   order and collapsed sections, visibility, the context menu — keeping all of it per app in `UserDefaults` under a key
   prefix.
 
+## Fit metadata into a narrow viewer
+
+At 190 points, long labels truncate and reveal their full text in a tooltip. Users can select and copy values or collapse sections to save space. Give each independently positioned panel its own `keyPrefix`. [Readability measurements](docs/bench/2026-11-20-information-panel.md)
+
+```mermaid
+flowchart LR
+    A[InfoRow] --> B[InfoSection]
+    B --> C[InfoPanelController]
+    C --> D[Host view]
+    C <-->|Placement and order| E[UserDefaults]
+```
+
+[Roadmap](ROADMAP.md)
+
 ## Usage
 
 The controller puts the panel into `host` (the window's content view, not flipped) below `sibling` (`nil`: on top of
@@ -73,7 +87,7 @@ made public.
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ampire5/InfoPanelKit.git", from: "0.1.0"),
+    .package(url: "https://github.com/ampire5/InfoPanelKit.git", from: "0.2.1"),
 ],
 // in your target:
 dependencies: [.product(name: "InfoPanelKit", package: "InfoPanelKit"), .product(name: "InfoPanelModel", package: "InfoPanelKit")]
